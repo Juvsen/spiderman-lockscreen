@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#101827">
+    <meta name="description" content="Spider-Man Interactive lock screen">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Spider-Man Lock Screen</title>
+
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    
+    <main class="lock-screen">
+        <div class="particles" id="particles" aria-hidden="true"></div>
+        <header class="status-bar">
+            <div class = "network-info">
+                <span class="operator">MTN-CG</span>
+            </div>
+            <div class="system-info">
+                <span class="bluetooth">ᛒ</span>
+                <span class="wifi">Wi-Fi</span>
+                <span class="network">4G</span>
+                <span class="battery">72%</span>
+            </div>
+            </header>
+            <!-- Encoche supérieure -->
+             <div class="dynamic-island" id="dynamicIsland" role="button"
+                  tabIndex = "0" aria-expanded = "false">
+                <span class="lock-icon">🔒</span>
+
+                <div class="island-content">
+                    <span id="islandTitle">Écran verrouillé</span>
+                    <span id="islandMessage">Bienvenue, Juvsen</span>
+                </div>
+             </div>
+            <!-- Horloge et date -->
+             <section class="clock-container">
+                <h1 id="clock">12:32</h1>
+                <p id="date">Tue, Dec 8</p>
+             </section>
+             <!-- Raccourcis -->
+              <footer class ="shortcuts">
+
+                <button class="shortcut" id ="flashlight"
+                aria-label ="Activer la lampe torche"
+                aria-pressed="false">
+                <span>🔦</span>
+                </button>
+                <button class="shortcut" id="camera"
+                aria-label ="Ouvrir l'appareil photo">
+            <span>📷</span>
+        </button>
+              </footer>
+        
+              <!-- Interface de l'appareil photo -->
+               <div class="camera-overlay" id="cameraOverlay"
+               aria-hidden="true">
+            <div class="camera-panel">
+
+                <button class="close-camera" id="closeCamera" 
+                aria-label="Fermer l'appareil photo">
+                ✕
+            </button>
+            <div class="camera-preview">
+                <span>APERÇU PHOTO</span>
+                <p>Mode appareil photo simulé</p>
+            </div>
+
+            <button class="capture-button" id="capturePhoto"
+            aria-label= "Prendre une photo">
+        <span></span>
+    </button>
+    <p id="cameraMessage">Prêt à photographier</p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

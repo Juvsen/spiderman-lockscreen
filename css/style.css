@@ -1,0 +1,522 @@
+/* Réinitialisation générale*/
+* {
+    margin : 0;
+    padding : 0;
+    box-sizing : border-box; 
+}
+
+:root {
+    --text-primary: #fff0f5;
+    --text-secondary: #f5dce9;
+    --glass-background: rgba(10, 15, 25, 0.48);
+    --glass-border: rgba(255, 255, 255, 0.12);
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background : #080e1b;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.lock-screen {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+
+    height: 100vh;
+    height : 100svh;
+
+    min-height: 600px;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    color: var(--text-primary);
+
+    background-image: 
+        linear-gradient(
+            to bottom,
+            rgba(4, 10, 24, 0.25),
+            transparent 30%,
+            transparent 65%,
+            rgba(4, 10, 24, 0.35)
+        ),
+        url("../assets/wallpaper.webp");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: white;
+}
+
+.status-bar {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 65px;
+
+    padding: 0 22px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    z-index: 10;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.network-info,
+.system-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.operator {
+    font-size : 15px;
+    letter-spacing: 0.5px;
+}
+
+.system-info span{
+    font-size: 13px;
+}
+
+.battery {
+    background : rgba(255, 255, 255, 0.95);
+    color: #172033;
+
+    padding: 4px 7px;
+    border-radius: 7px;
+
+    font-weight: bold;
+}
+
+
+/* =================================
+   9. ENCOCHE INTERACTIVE
+================================= */
+.dynamic-island {
+    position: absolute;
+
+    top : 12px;
+    left: 50%;
+
+    transform : translateX(-50%);
+
+    width : 38%;
+    max-width: 145px;
+    
+
+    height: 52px;
+
+    border-radius: 50px;
+
+    background : #000;
+
+    display : flex;
+    align-items: center;
+
+    padding: 0 20px;
+
+    z-index: 11;
+
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+
+    transition :
+        width 0.4s ease,
+        height 0.4s ease,
+        border-radius 0.4s ease;
+
+    cursor : pointer;
+    overflow : hidden;    
+}
+
+.lock-icon {
+    font-size: 21px;
+}
+
+.clock-container {
+    position : absolute;
+
+    top : 15%;
+    left: 0;
+
+    width : 100%;
+
+    text-align: center;
+
+    z-index: 5;
+}
+
+#clock {
+    font-family: Georgia, serif;
+
+    font-size: clamp(75px, 19vw, 115px);
+    font-weight: 400;
+
+    letter-spacing : -5px;
+    line-height: 1;
+
+    color : #f8dce9;
+
+    text-shadow: 0 3px 20px rgba(0, 0, 0, 0.12);
+}
+
+#date {
+    margin-top : 12px;
+
+    font-family: cursive;
+    font-size: clamp(18px, 5vw, 25px);
+
+    letter-spacing : 0.5px;
+
+    color : var(--text-secondary);
+}
+
+.shortcuts {
+    position : absolute;
+
+    bottom : 5%;
+    left: 0;
+
+    width : 100%;
+
+    padding: 0 13%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    z-index: 10;
+}
+
+.shortcut {
+    width: 58px;
+    height: 58px;
+
+    border : 1px solid var(--glass-border);
+    border-radius: 50%;
+
+    background: var(--glass-background);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    color: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    cursor : pointer;
+
+    transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.shortcut span {
+    font-size : 24px;
+}
+
+.shortcut:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.08);
+}
+
+.shortcut:active {
+    transform: scale(0.9);
+}
+
+@media (max-height: 700px) {
+    .clock-container {
+        top : 13%;
+    }
+
+    #clock {
+        font-size: clamp(65px, 17vw, 90px);
+    }
+
+    .shortcuts {
+        bottom : 3%;
+    }
+}
+
+@media (min-width: 600px) {
+    .lock-screen {
+        max-width: 430px;
+        border-radius: 28px;
+
+        box-shadow:
+        0 20px 80px rgba(0, 0, 0, 0.55);
+    }
+}
+
+.island-content {
+    display : flex;
+    flex-direction : column;
+    gap : 4px;
+
+    margin-left : 12px;
+
+    opacity : 0;
+    visibility : hidden;
+
+    white-space : nowrap;
+
+    transition : opacity 0.25s ease;
+
+}
+
+.island-content span:first-child {
+    font-size : 12px;
+    font-weight : bold;
+}
+
+.island-content span:last-child {
+    font-size : 10px;
+    color : #b9c2d0;
+}
+
+.dynamic-island.expanded {
+    width : 85%;
+    max-width : 340px;
+    height : 85px;
+
+}
+
+.dynamic-island.expanded .island-content {
+    opacity : 1;
+    visibility : visible;
+}
+
+/* =================================
+   10. LAMPE TORCHE
+================================= */
+.shortcut.active {
+    background : rgba(255, 255, 120, 0.85);
+    color : #151515;
+
+    box-shadow :
+    0 0 15px rgba(255, 220, 120, 0.6),
+    0 0 35px rgba(255, 220, 120, 0.3);
+}
+
+.shortcut.active span {
+    filter : brightness(1.2);
+}
+
+
+
+/* =================================
+   11. INTERFACE APPAREIL PHOTO
+================================= */
+.camera-overlay {
+    position : absolute;
+    inset : 0;
+
+    z-index: 20;
+
+    background : rgba(0, 0, 0, 0.94);
+
+    display: flex;
+    justify-content : center;
+    align-items: center;
+
+    opacity: 0;
+
+    transition : 
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+    
+}
+
+.camera-overlay {
+    visibility: hidden;
+}
+
+.camera-overlay.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.camera-panel {
+    width : 100%;
+    height : 100%;
+
+    padding : 30px 20px;
+
+    display : flex;
+    flex-direction : column;
+    justify-content : space-between;
+    align-items: center;
+}
+
+.close-camera {
+    align-self : flex-end;
+
+    width : 42px;
+    height : 42px;
+
+    border : none;
+    border-radius : 50%;
+
+    background : #292929;
+    color : white;
+
+    font-size : 20px;
+    cursor : pointer;
+}
+
+.camera-preview {
+    width : 100%;
+    height : 65%;
+    
+    border-radius: 20px;
+
+    background : linear-gradient(
+        145deg,
+        #192638,
+        #5d263d,
+        #111827
+    );
+    display : flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap : 10px;
+
+    color: white;
+    text-align : center;
+}
+
+.camera-preview span {
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+.camera-preview p {
+    font-size : 12px;
+    color : #c5c5c5;
+}
+
+.capture-button {
+    width: 68px;
+    height: 68px;
+
+    border-radius: 50%;
+
+    background : white;
+    border : 5px solid #777;
+
+    display : flex;
+    justify-content: center;
+    align-items: center;
+
+    cursor : pointer;
+
+}
+
+.capture-button span {
+    width : 48px;
+    height: 48px;
+
+    border: 2px solid black;
+    border-radius: 50%;
+}
+
+#cameraMessage {
+    color : white;
+    font-size: 12px
+    
+}
+
+/* Accessibilité : limter les animations si demandé */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration : 0.01ms !important;
+        animation-duration : 0.01ms !important;
+    }
+}
+
+.capture-button.captured {
+    transform: scale(0.85);
+    background : #d7d7d7;
+
+}
+
+.capture-button {
+    transition : transform 0.1s ease;
+
+}
+
+/* Animation d'apparition de l'horloge*/
+
+@keyframes clockAppear {
+    from {
+        opacity : 0;
+        transform: translateY(30px);
+        filter: blur(10px);
+    }
+
+    to {
+        opacity : 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+.clock-container {
+    animation: clockAppear 1.2s ease-out both;
+}
+
+/* Particules lumineuses*/
+.particles {
+    position: absolute;
+    inset: 0;
+    z-index : 2;
+    overflow: hidden;
+    pointer-events : none;
+}
+
+.particle {
+    position : absolute;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background : #ff334f;
+    box-shadow: 0 0 10px #ff334f, 0 0 20px #ff173d;
+    opacity : 0;
+    animation: particleFloat var(--duration) linear var(--delay) infinite;
+
+}
+
+@keyframes particleFloat {
+    0% {
+        opacity : 0;
+        transform: translate(0,0) scale(0.5);
+    }
+
+    20%, 80% {
+        opacity: 0.8;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(var(--drift), -130px) scale(1.3);
+    }
+}
