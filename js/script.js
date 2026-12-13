@@ -192,27 +192,24 @@ captureButton.addEventListener(
    13. FERMETURE AVEC LA TOUCHE ÉCHAP
 ================================= */
 
-document.addEventListener("keydown", function (event) {
+/* =================================
+   FERMETURE AVEC LA TOUCHE ÉCHAP
+================================= */
 
+document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
 
-        // Fermer l'appareil photo
-        closeCamera();
+        // Fermer la caméra
+        cameraOverlay.classList.remove("visible");
+        cameraOverlay.setAttribute("aria-hidden", "true");
 
-        // Réduire l'encoche
+        // Réduire la Dynamic Island
         dynamicIsland.classList.remove("expanded");
+        dynamicIsland.setAttribute("aria-expanded", "false");
 
-        // Actualiser son état
-        dynamicIsland.setAttribute(
-            "aria-expanded",
-            "false"
-        );
-
-        console.log("Tosuche Échap détectée !");
+        console.log("Interfaces fermées avec Échap.");
     }
-
-});
-
+}, true);
 /* =================================
    14. PARTICULES LUMINEUSES
 ================================= */
@@ -250,3 +247,27 @@ if (particlesContainer) {
         particlesContainer.appendChild(particle)
     }
 }
+
+/* =================================
+   15. EFFET DE PARALLAXE
+================================= */
+
+const lockScreen = document.querySelector(".lock-screen");
+
+lockScreen.addEventListener("pointermove",(event) => {
+    const rect = lockScreen.getBoundingClientRect();
+
+    const x = (event.clientX - rect.left) / rect.width;
+    const y = (event.clientY - rect.top) /  rect.height;
+    
+    const moveX = (0.5 - x) * 20;
+    const moveY = (0.5 - y) * 20;
+
+    lockScreen.style.setProperty("--parallax-x", `${moveX}px`);
+    lockScreen.style.setProperty("--parallax-y", `${moveY}px`);
+} );
+
+lockScreen.addEventListener("pointerleave", () => {
+    lockScreen.style.setProperty("--parallax-x", "0px");
+    lockScreen.style.setProperty("--parallax-y", "0px");
+})
